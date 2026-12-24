@@ -12,12 +12,4 @@ jobs:
 
     steps:
       - uses: actions/checkout@v2
-      - name: Install dependencies
-        run: |
-          sudo apt install protobuf-compiler
-      - name: Install disperse
-        run: |
-          cargo install --git https://github.com/jelmer/disperse disperse
-      - name: Validate disperse.conf
-        run: |
-          disperse validate .
+      - uses: jelmer/action-disperse-validate@v2
